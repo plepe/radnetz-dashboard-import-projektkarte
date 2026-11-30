@@ -2,6 +2,8 @@ import path from 'path'
 import fields from './fields.js'
 
 const today = new Date().toISOString().substr(0, 10)
+const imgsInitImport = false // set to true on first check, so that image detections do not count as released
+
 
 function findChanges (project_pk, project_dash, protokollEntry) {
   const update = {}
@@ -88,10 +90,13 @@ function findChanges (project_pk, project_dash, protokollEntry) {
 
       field_bild.push(img_dash)
     } else {
-      img.alt += ' (veröffentlicht am ' + today + ')'
+      if (!imgsInitImport) {
+        img.alt += ' (veröffentlicht am ' + today + ')'
+        text_bild.push('Bild ' + filename + ' veröffentlicht<br>')
+      }
+
       img.added = true
       field_bild.push(img)
-      text_bild.push('Bild ' + filename + ' veröffentlicht<br>')
       done[filename] = true
     }
   })
