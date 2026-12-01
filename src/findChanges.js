@@ -76,7 +76,8 @@ function findChanges (project_pk, project_dash, protokollEntry) {
       const img_dash = current_bild[current[filename]]
       done[filename] = true
 
-      let dash_alt = img_dash.alt
+      let img_alt = img.alt || ''
+      let dash_alt = img_dash.alt || ''
       let dash_comment = ''
       const m = dash_alt.match(/^(.*)( \((entfernt|veröffentlicht).*\))$/)
       if (m) {
@@ -84,8 +85,8 @@ function findChanges (project_pk, project_dash, protokollEntry) {
         dash_comment = m[2]
       }
 
-      if (img.alt !== dash_alt) {
-        img_dash.alt = img.alt + dash_comment
+      if (img_alt !== dash_alt) {
+        img_dash.alt = img_alt + dash_comment
         text_bild.push('Alt-Text von Bild ' + filename + ' verändert von "' + dash_alt + '"<br>')
         imgs_changed = true
       }
@@ -137,6 +138,7 @@ function findChanges (project_pk, project_dash, protokollEntry) {
     .map(img => path.basename(img.data.src))
 
   if (order_old.join(',') !== order_new.join(',')) {
+    imgs_changed = true
     text_bild.push('Bilder Reihenfolge geändert von: ' + order_old.join(', '))
   }
 
