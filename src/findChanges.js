@@ -68,6 +68,7 @@ function findChanges (project_pk, project_dash, protokollEntry) {
 
   const field_bild = []
   const text_bild = []
+  let imgs_changed = false
   project_pk.field_bild.forEach(img => {
     const filename = path.basename(img.data.src)
 
@@ -86,6 +87,7 @@ function findChanges (project_pk, project_dash, protokollEntry) {
       if (img.alt !== dash_alt) {
         img_dash.alt = img.alt + dash_comment
         text_bild.push('Alt-Text von Bild ' + filename + ' verändert von "' + dash_alt + '"<br>')
+        imgs_changed = true
       }
 
       field_bild.push(img_dash)
@@ -95,6 +97,7 @@ function findChanges (project_pk, project_dash, protokollEntry) {
         text_bild.push('Bild ' + filename + ' veröffentlicht<br>')
       }
 
+      imgs_changed = true
       img.added = true
       field_bild.push(img)
       done[filename] = true
@@ -119,6 +122,7 @@ function findChanges (project_pk, project_dash, protokollEntry) {
       text_bild.push('Bild ' + filename + ' entfernt<br>')
     }
 
+    imgs_changed = true
     img_dash.removed = true
     field_bild.push(img_dash)
     done[filename] = true
@@ -136,7 +140,7 @@ function findChanges (project_pk, project_dash, protokollEntry) {
     text_bild.push('Bilder Reihenfolge geändert von: ' + order_old.join(', '))
   }
 
-  if (text_bild.length) {
+  if (imgs_changed) {
     text += text_bild.join('\n')
     update.field_bild = field_bild
   }
