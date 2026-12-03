@@ -50,6 +50,11 @@ async.waterfall([
       const nid = project_dash.nid[0].value
 
       load_projektkarte_projekt(id, (err, project_pk) => {
+        if (err) {
+          console.error('Error loading ' + id + ': ' + err.message)
+          return done()
+        }
+
         let update = {}
         const  protokollEntry = {
           type: [{ target_id: 'status_aenderung' }],
