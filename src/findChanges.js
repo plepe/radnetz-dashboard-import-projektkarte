@@ -76,7 +76,7 @@ function findChanges (project_pk, project_dash, protokollEntry) {
       const img_dash = current_bild[current[filename]]
       done[filename] = true
 
-      let dash_alt = img_dash.alt
+      let dash_alt = img_dash.alt ?? ''
       let dash_comment = ''
       const m = dash_alt.match(/^(.*)( \((entfernt|veröffentlicht).*\))$/)
       if (m) {
