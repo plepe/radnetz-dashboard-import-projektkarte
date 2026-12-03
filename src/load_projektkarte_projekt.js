@@ -4,9 +4,17 @@ function load_projektkarte_projekt (id, callback) {
       Origin: 'https://www.fahrradwien.at'
     }
   })
-    .then(req => req.text())
+    .then(req => {
+      if (req.status === 400) {
+        return
+      } else if (req.status !== 200) {
+        throw new Error('unexpected error: ' + req.status)
+      }
+
+      return req.text()
+    })
     .then(data => {
-      if (data === 'no item found') {
+      if (!data || data === 'no item found') {
         return callback(null, null)
       }
 
